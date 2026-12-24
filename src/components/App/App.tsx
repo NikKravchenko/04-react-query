@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useCallback, useEffect, useState } from 'react';
 import toast, { Toaster } from 'react-hot-toast';
-import ReactPaginate from 'react-paginate';
+import ReactPaginateModule from 'react-paginate';
 import { fetchMovies } from '../../services/movieService';
 import type { Movie } from '../../types/movie';
 import ErrorMessage from '../ErrorMessage/ErrorMessage';
@@ -10,6 +10,12 @@ import MovieGrid from '../MovieGrid/MovieGrid';
 import MovieModal from '../MovieModal/MovieModal';
 import SearchBar from '../SearchBar/SearchBar';
 import css from './App.module.css';
+
+// react-paginate ships CommonJS; Vite's dev server can hand over the whole module object
+type ReactPaginateType = typeof ReactPaginateModule;
+const ReactPaginate =
+  (ReactPaginateModule as unknown as { default?: ReactPaginateType }).default ??
+  ReactPaginateModule;
 
 // TMDB search does not serve pages beyond 500
 const MAX_TMDB_PAGES = 500;
