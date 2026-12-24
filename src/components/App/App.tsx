@@ -11,6 +11,9 @@ import MovieModal from '../MovieModal/MovieModal';
 import SearchBar from '../SearchBar/SearchBar';
 import css from './App.module.css';
 
+// TMDB search does not serve pages beyond 500
+const MAX_TMDB_PAGES = 500;
+
 export default function App() {
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
@@ -26,7 +29,7 @@ export default function App() {
   });
 
   const movies = data?.results ?? [];
-  const totalPages = data?.total_pages ?? 0;
+  const totalPages = Math.min(data?.total_pages ?? 0, MAX_TMDB_PAGES);
 
   useEffect(() => {
     if (isSuccess && !isPlaceholderData && data.results.length === 0) {

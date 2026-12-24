@@ -139,3 +139,13 @@ describe('App', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });
+
+describe('App with a huge result set', () => {
+  it('limits pagination to the 500 pages TMDB can serve', async () => {
+    vi.mocked(fetchMovies).mockResolvedValue(response(movies, 900));
+    renderWithClient(<App />);
+    await search('love');
+    expect(await screen.findByRole('button', { name: 'Page 500' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Page 900' })).not.toBeInTheDocument();
+  });
+});

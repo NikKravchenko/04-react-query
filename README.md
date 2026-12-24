@@ -38,7 +38,8 @@ React 19, TypeScript, Vite, TanStack Query, React Paginate, axios, React Hot Toa
 | ---------------- | ------------------------ |
 | `npm run dev`    | сервер розробки          |
 | `npm run build`  | перевірка типів і збірка |
-| `npx vitest run` | тести                    |
+| `npm test`       | тести                    |
+| `npm run format` | форматування Prettier    |
 | `npm run lint`   | лінтер                   |
 
 ## Деплой
